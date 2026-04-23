@@ -1,5 +1,20 @@
 #!/bin/bash
 
+# Prefer BuildTools located in repository root (./BuildTools/bin) when present.
+# This makes Windows builds portable (uses bundled Bash/Perl). Fallback to /c/BuildTools/bin if available.
+SCRIPT_DIR="$(cd "$(dirname "$0")" >/dev/null 2>&1 && pwd)"
+LOCAL_BIN="$SCRIPT_DIR/BuildTools/bin"
+if [ -d "$LOCAL_BIN" ]; then
+	PATH="$LOCAL_BIN:$PATH"
+	export PATH
+else
+	# Try common Windows path in Git Bash (/c/BuildTools)
+	if [ -d "/c/BuildTools/bin" ]; then
+		PATH="/c/BuildTools/bin:$PATH"
+		export PATH
+	fi
+fi
+
 
 # Parse the command line
 ExeName=

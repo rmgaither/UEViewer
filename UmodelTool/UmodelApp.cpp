@@ -33,6 +33,7 @@
 #include "UE4VersionDialog.h"
 #include "UE4AesKeyDialog.h"
 #include "PackageScanDialog.h"
+#include "../Tools/PackageCatalog/PackageCatalog.h"	// <-- added include for CSV exporter
 #include "SettingsDialog.h"
 #endif
 
@@ -751,6 +752,9 @@ void CUmodelApp::CreateMenu()
 			+ NewMenuSeparator()
 			+ NewMenuItem("Scan package versions")
 			.SetCallback(BIND_STATIC(&ShowPackageScanDialog))
+			+ NewMenuSeparator()
+			+ NewMenuItem("Export package catalog to CSV")
+			.SetCallback(BIND_STATIC(&ExportLoadedPackagesCatalogCSV))
 			+ NewMenuSeparator()
 			+ NewMenuItem("Options\tCtrl+O")
 			.SetCallback(BIND_MEMBER(&CUmodelApp::ShowOptionsDialog, this))
